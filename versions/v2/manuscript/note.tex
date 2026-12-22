@@ -1,0 +1,318 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={A sharp limit law for Jediná and Jelínek's admissible overlaps},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Permutation patterns; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\AO}{\operatorname{AO}}
+\title{A sharp limit law for Jediná and Jelínek's\\ admissible overlaps}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{20 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer the overlap questions of Jediná and Jelínek (arXiv:2612.14788v1, \S5, p.~16) by partitioning permutations at their first further admissible overlap.
+For every fixed finite set $X$ of nonnegative integers containing $0$ and $1$, the probability that a uniform permutation of size $n$ has overlap set $X\cup\{n\}$ tends to an explicitly computable series.
+For the entire distribution of overlaps below $n$, the total variation error is $1/n+O(n^{-2})$.
+The limit for $X$ is positive precisely when $X$ itself occurs as an overlap set.
+For $X=\{0,1\}$ the limit is approximately $0.42721862$.
+\end{abstract}
+
+\section{The probability of a prescribed set}
+
+Let $S_n$ be the set of permutations of $1,\ldots,n$. For $A\in S_n$, let $L_j(A)$ be the pattern of its first $j$
+entries and $B_j(A)$ the pattern of its $j$ smallest entries, read from left to
+right. A pattern replaces each entry by its rank among those selected.
+The admissible overlaps of Jediná and Jelínek \cite[\S1, pp.~3--4]{JJ} are
+\[
+ \AO(A)=\{0\le j\le n:L_j(A)=B_j(A)\}.
+\]
+Both patterns at $j=0$ are empty. For $n\ge1$, the sizes $0,1,n$ always agree.
+For instance, $231$ has no further overlap since $L_2=12$ and $B_2=21$.
+
+Jediná and Jelínek ask \cite[\S5, p.~16]{JJ}
+\begin{quote}
+``For instance, what is the probability that a random permutation $A\in S_k$
+satisfies $AO(A)=\{0,1,k\}$, and what can we say about its limit as $k$
+tends to infinity? More generally, for a finite set $X$ of non-negative
+integers containing both $0$ and $1$, what can we say about the limiting
+probability that a uniformly random $A\in S_k$ satisfies $AO(A)=X\cup\{k\}$?''
+\end{quote}
+
+Among nonmonotone permutations the classes
+are determined by equality of overlap sets \cite[Theorem~1.1, p.~4]{JJ}.
+Kim counts permutations with two prescribed patterns and gives their
+limiting probability \cite[Theorems~1.4 and 1.5, pp.~4--5]{Kim}.
+For a fixed $j$ this gives the chance of a match at $j$. To exclude
+matches at \emph{all} later sizes below $n$, we count the first such
+match and bound the contribution from sizes growing with $n$.
+Kim and Kim use a similar first-index partition for involutory
+prefixes \cite[Proposition~4.6, p.~14]{KK}. Their statistic differs
+already for $231$, whose prefix pattern of size two is an involution.
+Section~4 identifies the leading error from permutations ending in
+their largest entry.
+
+We write $\mathbb N_0$ for the nonnegative integers.
+For each finite $X\subseteq\mathbb N_0$ containing $0,1$ the recurrence
+below starts at $\ell=\max X$. Its initial count can itself be
+computed by removing $\ell$ and repeating until only $0,1$ remain.
+
+\begin{theorem}\label{main}
+Let $X$ be a finite set of nonnegative integers containing $0,1$ and
+$\ell=\max X$. For $n\ge\ell$ let $a_n$ count permutations of size $n$
+with admissible overlaps exactly $X\cup\{n\}$. For $\ell\le j\le n$
+and $0\le m\le j$, put
+\[
+ c_{njm}=\binom{n-j}{j-m}^{\!2}(n-2j+m)!,
+ \qquad W_{nj}=\sum_{m\in X\cup\{j\}}c_{njm},
+\]
+where $c_{njm}=0$ if $n-2j+m<0$. Then
+\begin{equation}\label{rec}
+ a_n+\sum_{\ell<j<n}a_j W_{nj}=a_\ell W_{n\ell}.
+\end{equation}
+For uniform $A\in S_n$ the probability of this set is $a_n/n!$, with limit
+\begin{equation}\label{lim}
+ p_X=\frac{a_\ell}{(\ell!)^2}-\sum_{j>\ell}\frac{a_j}{(j!)^2}.
+\end{equation}
+\end{theorem}
+
+\section{Counting the first further overlap}
+
+Suppose $L_j(A)=B_j(A)=P$. For $i\le j$, taking the first $i$ entries
+of the first $j$, or the smallest $i$ of the smallest $j$, gives
+$L_i(P)=L_i(A)$ and $B_i(P)=B_i(A)$. Hence
+\begin{equation}\label{inherit}
+ \AO(P)=\AO(A)\cap\{0,\ldots,j\}.
+\end{equation}
+
+For a fixed $P\in S_j$ the number of such $A$ is
+$\sum_{m\in\AO(P)}c_{njm}$. This is the equal-pattern case of
+Kim's formula \cite[Theorem~1.4, p.~4]{Kim} at $p=q=1$.
+To see the count directly, let $m$ be the number of entries in the
+first $j$ positions with values at most $j$. Choose the $j-m$ values
+above $j$ in those positions and the $j-m$ positions beyond $j$
+occupied by small values. Each choice has $\binom{n-j}{j-m}$ possibilities.
+The first choice fixes the entire prefix by assigning its values in
+the order $P$, with the small values initially represented by their ranks.
+The second choice fixes the positions of all small entries, since the
+prefix already specifies which of its positions are small. Assign the
+values $1,\ldots,j$ to those positions in order $P$. On the shared entries
+this gives the pattern $L_m(P)$, whereas the prefix requires $B_m(P)$.
+Equality is necessary and sufficient, since it preserves every comparison
+within the prefix. The remaining $n-2j+m$ values are free to permute.
+
+By \eqref{inherit}, prescribing the overlaps through $\ell$ to be $X$
+therefore gives $a_\ell W_{n\ell}$ permutations. For $n>\ell$, either
+there is no overlap strictly between $\ell$ and $n$, giving $a_n$ choices,
+or the least one is $j$. In the latter case the overlaps through $j$
+are exactly $X\cup\{j\}$, giving $a_j W_{nj}$ choices. This proves
+\eqref{rec}, including $n=\ell$ since $W_{\ell\ell}=1$.
+
+\section{Passing to the limit}
+
+Let $M$ count the small entries in the prefix as above. Its distribution
+comes from choosing the set of $j$ prefix values uniformly. Cancelling
+factorials gives
+\begin{equation}\label{hyper}
+ \frac{j!\,c_{njm}}{n!}=\frac{m!}{j!}\Pr(M=m),
+ \qquad
+ \Pr(M=m)=\frac{\binom jm\binom{n-j}{j-m}}{\binom nj}.
+\end{equation}
+For fixed $j$, $\Pr(M>0)\le\mathbb E M=j^2/n$ by summing the
+probability $j/n$ over the first $j$ positions. Thus only $m=0$
+survives in the limit, and $W_{nj}/n!\to1/(j!)^2$ for $j\ge\ell$.
+
+For $j>\ell$, the part with $m\in X$ satisfies
+\[
+ 0\le\frac{a_j}{n!}\sum_{m\in X}c_{njm}
+ \le\frac{\ell!}{j!}\sum_{m\in X}\Pr(M=m)
+ \le\frac{\ell!}{j!},
+\]
+since $a_j\le j!$. This summable bound allows passage to the limit in
+the sum over $j$, taking terms with $j\ge n$ to be zero. The remaining
+part, $m=j$, has total contribution at most
+\[
+ \sum_{\ell<j<n}\frac{a_j(n-j)!}{n!}
+ \le\sum_{j=2}^{n-1}\binom nj^{-1}
+ \le\frac1n+\frac{n-3}{\binom n2}\qquad(n\ge4).
+\]
+Indeed the term $j=n-1$ gives $1/n$ and the binomial coefficients
+for $2\le j\le n-2$ are at least $\binom n2$. This tends to zero.
+Dividing \eqref{rec} by $n!$ now proves \eqref{lim}.
+
+\begin{corollary}
+For a finite set $X$ of nonnegative integers containing $0,1$,
+the limiting probability of exactly $X$ below the size of a uniform
+permutation is positive if and only if $X$ occurs as a full admissible overlap set.
+\end{corollary}
+\begin{proof}
+Put $\ell=\max X$ and use the counts and limit of Theorem~1.
+An occurrence of $X$ must have size $\ell$. Every permutation counted
+by $a_j$ for $j>\ell$ has a prefix pattern of size $\ell$ counted by
+$a_\ell$, by \eqref{inherit}. Each such pattern occurs as a prefix in
+$\binom j\ell(j-\ell)!=j!/\ell!$ permutations. Hence $a_\ell=0$
+forces all counts to vanish, and otherwise
+\[
+ p_X\ge \frac{a_\ell}{(\ell!)^2}
+ \left(1-\sum_{r\ge1}\frac{\ell!}{(\ell+r)!}\right)>0.
+\]
+Each summand is at most $2^{-r}$, strictly so for $r\ge2$.
+\end{proof}
+
+\paragraph{No further overlap.}
+For $X=\{0,1\}$ we have $a_1=1$, and \eqref{rec} gives
+$a_2=2$, $a_3=2$, $a_4=8$. If $s_N$ truncates \eqref{lim} at $j=N$,
+then for any $X$ and $N\ge\ell$,
+\[
+ 0\le s_N-p_X\le \sum_{j>N}1/j!
+ \le \frac{N+2}{(N+1)(N+1)!},
+\]
+by comparison with a geometric series of ratio $1/(N+2)$.
+For $X=\{0,1\}$, exact rational arithmetic at $N=14$ gives
+\[
+ 0.42721861991 < p_{\{0,1\}} < 0.42721861993 .
+\]
+
+\begin{corollary}
+For $n\ge2$ the monotone co-shape-Wilf class has fraction $2/n!$
+among permutations $S_n$ of $1,\ldots,n$. A nonmonotone class with
+admissible overlap set $Y$ has fraction
+\[
+ \frac{\#\{A\in S_n:\AO(A)=Y\}-2\mathbf 1_{\{Y=\{0,\ldots,n\}\}}}{n!}.
+\]
+\end{corollary}
+\begin{proof}
+Here co-shape-Wilf equivalence means equal numbers of exclusive
+transversals on every Ferrers diagram \cite[p.~3]{JJ}.
+By Jediná and Jelínek \cite[Theorem~1.1, p.~4]{JJ} the two monotone
+permutations form a separate class and all others are classified by
+their overlap set. Both monotone permutations have every overlap.
+For the numerator take $X=Y\setminus\{n\}$ in \eqref{rec} and repeat
+on the smaller initial count down to $a_1=1$. For $n=1$ the only
+class has fraction one.
+\end{proof}
+
+\section{A sharp bound for the whole distribution}
+
+\begin{theorem}\label{law}
+For a uniform permutation of $1,\ldots,n$, $n\ge2$, let $\mu_n$ be
+the law of the sizes $0\le j<n$ at which the first $j$ entries and
+the $j$ smallest entries have the same pattern. There is a probability
+law $\mu$ on finite sets of nonnegative integers containing $0,1$ with
+\[
+ \sup_E|\mu_n(E)-\mu(E)|=1/n+O(n^{-2})\qquad(n\to\infty),
+\]
+where $E$ ranges over all collections of such sets. For every fixed
+such set $X$, $\mu_n(\{X\})=(1-1/n)\mu(\{X\})+O(n^{-2})$.
+\end{theorem}
+
+\begin{proof}
+Write $\delta_Y$ for unit mass at $Y$. For $P\in S_j$ put $Y=\AO(P)$
+and $D(P)=\delta_Y-\delta_{Y\setminus\{j\}}$.
+Set $f_{nj}(P)=\Pr(L_j(A)=B_j(A)=P)$ for uniform $A\in S_n$.
+By \eqref{inherit}, each agreement changes the point mass of the set
+seen so far by precisely $D(P)$. Telescoping along each permutation
+and taking expectations gives
+\[
+ \mu_n=\delta_{\{0,1\}}+\sum_{2\le j<n}\sum_{P\in S_j}f_{nj}(P)D(P).
+\]
+Define $\mu$ by extending the sum to all $j\ge2$ and replacing
+$f_{nj}(P)$ by $1/(j!)^2$. This defines a signed measure of mass one
+since each difference has total absolute mass two and
+$\sum_{j\ge2}1/j!<\infty$. Uniform convergence on events below
+will imply nonnegativity. The tail $j\ge n$ costs $O(1/n!)$ on any event.
+
+Write $h_m=\Pr(M=m)$ in \eqref{hyper}. The completion count gives
+\[
+ f_{nj}(P)-\frac1{(j!)^2}
+ =\frac1{(j!)^2}\sum_{m=2}^j h_m
+ \big(m!\mathbf1_{\{m\in\AO(P)\}}-1\big).
+\]
+The terms at zero and one cancel exactly. Write $q_{jm}$ for the
+fraction of $P\in S_j$ with $m\in\AO(P)$. Since $|D(P)(E)|\le1$,
+the two terms at $(j,m)$ summed over patterns contribute at most
+$h_m m!q_{jm}/j!$ and $h_m/j!$ in absolute value.
+
+\paragraph{Sizes $j\le n/2$.}
+Write $(x)_m=x(x-1)\cdots(x-m+1)$. Counting subsets of $m$ prefix
+positions occupied by small values gives
+$h_m\le\mathbb E\binom Mm=(j)_m^2/(m!(n)_m)$.
+Each bound is therefore at most
+\[
+ \frac{(j)_m}{(n)_m(j-m)!}
+ \le \frac{j^2}{n^2}\frac{2^{2-m}}{(j-m)!}.
+\]
+Each factor in the ratio is at most $j/n$. Summing over $m$ gives
+at most $4e^2j^2 2^{-j}/n^2$ per bound, hence $O(n^{-2})$ in total.
+
+\paragraph{Sizes $n/2<j<n$.}
+The terms $h_m/j!$ cost at most $\sum_{j>n/2}1/j!$.
+For $d=j-m\ge3$, $m!/j!\le1/(j)_3$.
+Summing against $h_m$ and then over $j$ costs $O(n^{-2})$.
+For $d=0,1,2$ put $k=n-j$. The other bound becomes
+\[
+ \frac{h_m m!q_{jm}}{j!}
+ =\frac{\binom{k}{d}q_{j,j-d}}{d!\binom nk}.
+\]
+For $2\le k<n/2$ the sum is $O(n^{-2})$. Indeed $k=2,3,4$ each
+give that order or smaller, and the rest together cost $O(n^3/\binom n5)$.
+
+\newpage
+\paragraph{The leading term.}
+For $k=1$ only $d=0,1$ occur. The $d=1$ term is $O(n^{-2})$
+because $q_{j,j-1}\le2/j$. Indeed, each pattern of size $j-1$ has at most
+two completions at size $j$, one for each possible intersection size
+$j-1,j-2$ by the count in Section~2. Dividing $2(j-1)!$ by $j!$ gives the bound.
+
+
+The remaining contribution, $k=1,d=0$, comes exactly from $A(n)=n$.
+It gives weight $1/n!$ to each $D(P)$ for $P\in S_{n-1}$. Writing
+$T_i$ for the operation on laws induced by adjoining $i$ to a set,
+we have uniformly on events
+\begin{equation}\label{corr}
+ \mu_n-\mu=\frac{T_{n-1}\mu_{n-1}-\mu_{n-1}}n+O(n^{-2}).
+\end{equation}
+Both laws in the numerator are separated by the event that $n-1$
+belongs to the set. This gives both bounds for the supremum.
+For fixed $X$ and $n-1>\max X$ the first law assigns $X$ mass zero.
+Replacing $\mu_{n-1}$ by $\mu$ in the second term costs $O(n^{-2})$
+after division by $n$. By Theorem~1 the mass $\mu(\{X\})$ is exactly $p_X$.
+\end{proof}
+
+\paragraph{Formal scope.}
+In Lean, \href{https://github.com/the-omega-institute/trureturing/blob/1dfcacd008602c26040f1c4eea932550c5b7fc3e/D5/S3/Combinatorics/Permutation/JedinaJelinekAdmissibleOverlaps.lean#L723}{\texttt{JedinaJelinekAdmissibleOverlaps.result}}
+states \eqref{rec} and \eqref{lim} for all the indicated sets.
+The \href{https://github.com/the-omega-institute/trureturing/blob/1dfcacd008602c26040f1c4eea932550c5b7fc3e/D5/S3/Combinatorics/Permutation/JedinaJelinekOverlapFibers.lean}{companion file}
+proves \eqref{inherit} and the completion count in
+\nolinkurl{admissibleOverlaps_common_pattern} and
+\nolinkurl{card_commonPatternFiber}. Theorem~\ref{law}, both corollaries and the truncation
+estimate have written proofs above. The finite calculation is in \texttt{check.py}.
+
+\begin{thebibliography}{9}
+\bibitem{JJ} K. Jediná and V. Jelínek, \emph{Avoiding All Patterns Except One},
+\href{https://arxiv.org/abs/2612.14788v1}{arXiv:2612.14788v1} (2026).
+\bibitem{Kim} J. S. Kim, \emph{q-analog of tableau containment},
+\href{https://arxiv.org/abs/0812.1256v2}{arXiv:0812.1256v2} (2010).
+\bibitem{KK} D. Kim and J. S. Kim, \emph{The initial involution patterns of permutations},
+Electron. J. Combin. 14 (2007), \href{https://doi.org/10.37236/921}{R2}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}

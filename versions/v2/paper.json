@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 79226,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "9619cffae441aca591fe96bdc2d59fc977b5275e6cb6eee02b34cc9281ef605a",
+      "sha256": "9619cffae441aca591fe96bdc2d59fc977b5275e6cb6eee02b34cc9281ef605a"
+    },
+    "source": {
+      "bytes": 8766,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "1b3425dece6510d8cb16badb6a109bd50c45136e8e7232b842f3ba4e3e353ae2",
+      "sha256": "1b3425dece6510d8cb16badb6a109bd50c45136e8e7232b842f3ba4e3e353ae2"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "We answer the overlap questions of Jediná and Jelínek (arXiv:2612.14788v1, §5, p. 16) by partitioning permutations at their first further admissible overlap. For every fixed finite set X of nonnegative integers containing 0 and 1, the probability that a uniform permutation of size n has overlap set X ∪ {n} tends to an explicitly computable series. For the entire distribution of overlaps below n, the total variation error is 1/n + O(n⁻²). The limit for X is positive precisely when X itself occurs as an overlap set. For X = {0,1} the limit is approximately 0.42721862.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 2,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "1dfcacd008602c26040f1c4eea932550c5b7fc3e",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/1dfcacd008602c26040f1c4eea932550c5b7fc3e/D5/S3/Combinatorics/Permutation/JedinaJelinekAdmissibleOverlaps.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 79226,
+      "sha256": "9619cffae441aca591fe96bdc2d59fc977b5275e6cb6eee02b34cc9281ef605a",
+      "url": "/api/v1/collected-papers/jedina-jelinek-2026-admissible-overlap-probabilities/files/pdf?version=2"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-22T03:14:01.806023580Z",
+    "record": "jedina-jelinek-2026-admissible-overlap-probabilities",
+    "repository_name": "10.5281-zenodo.25511366-a-sharp-limit-law-for-jedina-and-jelinek-s-admissible-overlaps",
+    "source": {
+      "bytes": 8766,
+      "sha256": "1b3425dece6510d8cb16badb6a109bd50c45136e8e7232b842f3ba4e3e353ae2",
+      "url": "/api/v1/collected-papers/jedina-jelinek-2026-admissible-overlap-probabilities/files/source?version=2"
+    },
+    "title": "A sharp limit law for Jediná and Jelínek’s admissible overlaps",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-22T03:14:01.806023580Z",
+        "revision": "2",
+        "version": 2,
+        "version_label": null
+      }
+    ],
+    "work": "jedina-jelinek-2026-admissible-overlap-probabilities"
+  }
+}

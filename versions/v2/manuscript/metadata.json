@@ -1,0 +1,23 @@
+{
+  "id": "jedina-jelinek-2026-admissible-overlap-probabilities",
+  "revision": 2,
+  "problem_ids": [
+    "jedina-jelinek-2026-admissible-overlap-probabilities"
+  ],
+  "topic": "Limiting probability of a prescribed admissible overlap set in a uniform random permutation",
+  "title": "A sharp limit law for Jediná and Jelínek’s admissible overlaps",
+  "creators": [
+    {
+      "affiliation": "ChronoAI Pte Ltd, Singapore",
+      "name": "Haobo Ma"
+    },
+    {
+      "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+      "name": "Wenlin Zhang"
+    }
+  ],
+  "abstract": "We answer the overlap questions of Jediná and Jelínek (arXiv:2612.14788v1, §5, p. 16) by partitioning permutations at their first further admissible overlap. For every fixed finite set X of nonnegative integers containing 0 and 1, the probability that a uniform permutation of size n has overlap set X ∪ {n} tends to an explicitly computable series. For the entire distribution of overlaps below n, the total variation error is 1/n + O(n⁻²). The limit for X is positive precisely when X itself occurs as an overlap set. For X = {0,1} the limit is approximately 0.42721862.",
+  "summary": "A first-overlap recurrence gives the exact probabilities. Comparing the distributions at all overlap sizes isolates the leading error from permutations ending in their largest entry.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/1dfcacd008602c26040f1c4eea932550c5b7fc3e/D5/S3/Combinatorics/Permutation/JedinaJelinekAdmissibleOverlaps.lean"
+}

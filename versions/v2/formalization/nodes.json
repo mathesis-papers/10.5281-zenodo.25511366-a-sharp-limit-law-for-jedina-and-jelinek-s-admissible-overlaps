@@ -1,0 +1,160 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:jedina-jelinek-2026-admissible-overlap-probabilities:2:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "1dfcacd008602c26040f1c4eea932550c5b7fc3e",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/1dfcacd008602c26040f1c4eea932550c5b7fc3e/D5/S3/Combinatorics/Permutation/JedinaJelinekAdmissibleOverlaps.lean"
+      },
+      "lineage": "collected:jedina-jelinek-2026-admissible-overlap-probabilities:s1",
+      "macros": {
+        "\\AO": "\\operatorname{AO}"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "jedina-jelinek-2026-admissible-overlap-probabilities",
+      "scope": "in_scope",
+      "statement": "Let $X$ be a finite set of nonnegative integers containing $0,1$ and\n$\\ell=\\max X$. For $n\\ge\\ell$ let $a_n$ count permutations of size $n$\nwith admissible overlaps exactly $X\\cup\\{n\\}$. For $\\ell\\le j\\le n$\nand $0\\le m\\le j$, put\n\\[\n c_{njm}=\\binom{n-j}{j-m}^{\\!2}(n-2j+m)!,\n \\qquad W_{nj}=\\sum_{m\\in X\\cup\\{j\\}}c_{njm},\n\\]\nwhere $c_{njm}=0$ if $n-2j+m<0$. Then\n\\begin{equation}\n a_n+\\sum_{\\ell<j<n}a_j W_{nj}=a_\\ell W_{n\\ell}.\n\\end{equation}\nFor uniform $A\\in S_n$ the probability of this set is $a_n/n!$, with limit\n\\begin{equation}\n p_X=\\frac{a_\\ell}{(\\ell!)^2}-\\sum_{j>\\ell}\\frac{a_j}{(j!)^2}.\n\\end{equation}",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "A sharp limit law for Jediná and Jelínek’s admissible overlaps",
+      "toolchain": null,
+      "version": 2,
+      "work": "jedina-jelinek-2026-admissible-overlap-probabilities"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:jedina-jelinek-2026-admissible-overlap-probabilities:2:s2",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "1dfcacd008602c26040f1c4eea932550c5b7fc3e",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/1dfcacd008602c26040f1c4eea932550c5b7fc3e/D5/S3/Combinatorics/Permutation/JedinaJelinekAdmissibleOverlaps.lean"
+      },
+      "lineage": "collected:jedina-jelinek-2026-admissible-overlap-probabilities:s2",
+      "macros": {
+        "\\AO": "\\operatorname{AO}"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "jedina-jelinek-2026-admissible-overlap-probabilities",
+      "scope": "in_scope",
+      "statement": "For a finite set $X$ of nonnegative integers containing $0,1$,\nthe limiting probability of exactly $X$ below the size of a uniform\npermutation is positive if and only if $X$ occurs as a full admissible overlap set.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "A sharp limit law for Jediná and Jelínek’s admissible overlaps",
+      "toolchain": null,
+      "version": 2,
+      "work": "jedina-jelinek-2026-admissible-overlap-probabilities"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s3",
+      "contributor": null,
+      "identity": "collected:jedina-jelinek-2026-admissible-overlap-probabilities:2:s3",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "1dfcacd008602c26040f1c4eea932550c5b7fc3e",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/1dfcacd008602c26040f1c4eea932550c5b7fc3e/D5/S3/Combinatorics/Permutation/JedinaJelinekAdmissibleOverlaps.lean"
+      },
+      "lineage": "collected:jedina-jelinek-2026-admissible-overlap-probabilities:s3",
+      "macros": {
+        "\\AO": "\\operatorname{AO}"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "jedina-jelinek-2026-admissible-overlap-probabilities",
+      "scope": "in_scope",
+      "statement": "For $n\\ge2$ the monotone co-shape-Wilf class has fraction $2/n!$\namong permutations $S_n$ of $1,\\ldots,n$. A nonmonotone class with\nadmissible overlap set $Y$ has fraction\n\\[\n \\frac{\\#\\{A\\in S_n:\\AO(A)=Y\\}-2\\mathbf 1_{\\{Y=\\{0,\\ldots,n\\}\\}}}{n!}.\n\\]",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "A sharp limit law for Jediná and Jelínek’s admissible overlaps",
+      "toolchain": null,
+      "version": 2,
+      "work": "jedina-jelinek-2026-admissible-overlap-probabilities"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s4",
+      "contributor": null,
+      "identity": "collected:jedina-jelinek-2026-admissible-overlap-probabilities:2:s4",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "1dfcacd008602c26040f1c4eea932550c5b7fc3e",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/1dfcacd008602c26040f1c4eea932550c5b7fc3e/D5/S3/Combinatorics/Permutation/JedinaJelinekAdmissibleOverlaps.lean"
+      },
+      "lineage": "collected:jedina-jelinek-2026-admissible-overlap-probabilities:s4",
+      "macros": {
+        "\\AO": "\\operatorname{AO}"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "jedina-jelinek-2026-admissible-overlap-probabilities",
+      "scope": "in_scope",
+      "statement": "For a uniform permutation of $1,\\ldots,n$, $n\\ge2$, let $\\mu_n$ be\nthe law of the sizes $0\\le j<n$ at which the first $j$ entries and\nthe $j$ smallest entries have the same pattern. There is a probability\nlaw $\\mu$ on finite sets of nonnegative integers containing $0,1$ with\n\\[\n \\sup_E|\\mu_n(E)-\\mu(E)|=1/n+O(n^{-2})\\qquad(n\\to\\infty),\n\\]\nwhere $E$ ranges over all collections of such sets. For every fixed\nsuch set $X$, $\\mu_n(\\{X\\})=(1-1/n)\\mu(\\{X\\})+O(n^{-2})$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "A sharp limit law for Jediná and Jelínek’s admissible overlaps",
+      "toolchain": null,
+      "version": 2,
+      "work": "jedina-jelinek-2026-admissible-overlap-probabilities"
+    }
+  ]
+}
